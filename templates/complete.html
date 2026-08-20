@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block title %}Complete{% endblock %}{% block content %}<div class="complete"><div class="check">✓</div><div class="eyebrow">SAVED</div><h1>Attendance completed</h1><p class="muted">{{branch["name"]}} · {{subject["name"]}}</p><a class="primary-btn" href="{{url_for('branches',sid=subject['id'])}}">Back to Subject</a></div>{% endblock %}

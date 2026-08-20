@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Add Student{% endblock %}{% block content %}
+<a class="back" href="{{url_for('student_list',bid=branch['id'])}}">← Students</a><div class="form-card"><div class="eyebrow">NEW STUDENT</div><h1>Add Student</h1><p class="muted">{{branch["name"]}}</p><form method="post" enctype="multipart/form-data">
+<div class="upload"><div id="preview" class="preview">PHOTO</div><label class="upload-btn">Choose Photo<input hidden type="file" name="photo" accept="image/*" onchange="showPhoto(event)"></label></div>
+<div class="two"><div><label>Roll Number *</label><input type="number" name="roll_no" required></div><div><label>PRN *</label><input name="prn" required></div></div><label>Student Name *</label><input name="name" required><label>Email</label><input type="email" name="email"><button class="primary-btn">Save Student</button></form></div>
+<script>function showPhoto(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>document.getElementById('preview').innerHTML='<img src="'+r.result+'">';r.readAsDataURL(f)}</script>{% endblock %}

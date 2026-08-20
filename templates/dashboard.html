@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Faculty Home{% endblock %}{% block content %}
+<div class="hero"><div><div class="eyebrow">FACULTY HOME</div><h1>{{faculty["name"]}}</h1><p class="muted">{{faculty["faculty_id"]}} · {{faculty["department"]}}</p></div><button class="primary-btn" onclick="document.getElementById('subjectModal').showModal()">+ Add Subject</button></div>
+<h2 class="section-title">Your Subjects</h2><div class="grid">{% for s in subjects %}<a class="card" href="{{url_for('branches',sid=s['id'])}}"><div class="icon">▦</div><b>{{s["name"]}}</b><span>{{s["code"]}}</span><small>Open subject →</small></a>{% endfor %}</div>
+<dialog id="subjectModal"><form method="post" action="{{url_for('add_subject')}}" class="modal"><button type="button" class="x" onclick="this.closest('dialog').close()">×</button><h2>Add Subject</h2><label>Name</label><input name="name" required placeholder="Artificial Intelligence"><label>Code</label><input name="code" required placeholder="AI401"><button class="primary-btn">Add Subject</button></form></dialog>
+{% endblock %}
